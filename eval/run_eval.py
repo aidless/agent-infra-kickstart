@@ -431,6 +431,10 @@ def ensure_fixtures() -> None:
     so a fresh clone has to regenerate it before the timeout cases have a big
     enough file to chew on.
     """
+    # Git cannot store an empty directory, so a fresh clone never has this
+    # fixture. Recreate it before the empty-corpus cases run.
+    CORPUS["truly_empty"].mkdir(parents=True, exist_ok=True)
+
     large = CORPUS["edge"] / "large.txt"
     if large.exists():
         return
